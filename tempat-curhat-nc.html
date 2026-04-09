@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEMPAT CURHAT NC — Kamu Tidak Sendiri</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#00f5ff;--orange:#ff6b00;--green:#00ff88;--pink:#ff69b4;--purple:#9b59b6;--dark:#020810;--dark2:#050f1a;--dark3:#0a1628;--border:rgba(0,245,255,0.2);--glass:rgba(0,245,255,0.05);--text:#a0c4d8;--white:#e0f4ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:var(--white);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.01) 2px,rgba(0,245,255,0.01) 4px);pointer-events:none;z-index:9999;}
+.bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;background-image:linear-gradient(rgba(0,245,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+
+/* STARS */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle linear infinite;}
+@keyframes twinkle{0%,100%{opacity:0;}50%{opacity:0.8;}}
+
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 14px 60px;}
+
+/* HEADER */
+.header{text-align:center;padding:28px 0 22px;}
+.header-emoji{font-size:48px;margin-bottom:12px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.logo{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:var(--cyan);letter-spacing:2px;margin-bottom:4px;}
+.logo span{color:var(--pink);}
+.header-tagline{font-size:15px;color:var(--white);margin-bottom:6px;font-weight:600;}
+.header-sub{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);line-height:1.6;}
+
+/* PEDULI BOX */
+.peduli-box{background:linear-gradient(135deg,rgba(255,105,180,0.1),rgba(155,89,182,0.1));border:1px solid rgba(255,105,180,0.3);border-radius:14px;padding:18px;margin-bottom:18px;text-align:center;position:relative;overflow:hidden;}
+.peduli-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--purple),transparent);}
+.peduli-title{font-family:'Orbitron',sans-serif;font-size:14px;color:var(--pink);margin-bottom:10px;letter-spacing:1px;}
+.peduli-text{font-size:14px;color:var(--white);line-height:1.8;}
+.peduli-text strong{color:var(--pink);}
+.heart-row{font-size:20px;margin-top:10px;letter-spacing:4px;}
+
+/* CRISIS BOX */
+.crisis-box{background:linear-gradient(135deg,rgba(255,34,68,0.12),rgba(255,107,0,0.08));border:2px solid rgba(255,34,68,0.4);border-radius:14px;padding:18px;margin-bottom:18px;position:relative;overflow:hidden;}
+.crisis-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#ff2244,transparent);}
+.crisis-title{font-family:'Orbitron',sans-serif;font-size:13px;color:#ff6666;margin-bottom:10px;letter-spacing:1px;}
+.crisis-text{font-size:13px;color:var(--white);line-height:1.8;margin-bottom:12px;}
+.crisis-btn{display:block;width:100%;background:linear-gradient(135deg,rgba(255,34,68,0.25),rgba(255,34,68,0.1));border:1px solid #ff2244;color:#ff6666;padding:12px;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:2px;text-decoration:none;text-align:center;margin-bottom:8px;}
+.crisis-btn.wa{background:linear-gradient(135deg,rgba(0,255,100,0.15),rgba(0,255,100,0.05));border-color:#00c853;color:#00ff88;}
+
+/* TABS */
+.tab-scroll{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;scrollbar-width:none;}
+.tab-scroll::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:8px 14px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:10px;cursor:pointer;transition:all .3s;white-space:nowrap;}
+.tab-btn.active{background:var(--glass);border-color:var(--pink);color:var(--pink);}
+
+/* SECTIONS */
+.section{display:none;animation:fadeIn .3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARD */
+.card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.card.pink::before{background:linear-gradient(90deg,transparent,var(--pink),transparent);}
+.card.purple::before{background:linear-gradient(90deg,transparent,var(--purple),transparent);}
+.card.green::before{background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.card.cyan::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.card.orange::before{background:linear-gradient(90deg,transparent,var(--orange),transparent);}
+.card-title{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.card-sub{font-size:11px;color:var(--text);font-family:'Share Tech Mono',monospace;margin-bottom:14px;}
+
+/* CURHAT FORM */
+.mood-row{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap;}
+.mood-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--border);background:var(--dark3);font-size:24px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;}
+.mood-btn.active{border-color:var(--pink);box-shadow:0 0 12px rgba(255,105,180,0.3);transform:scale(1.15);}
+.form-label{font-size:11px;color:var(--text);font-family:'Share Tech Mono',monospace;margin-bottom:6px;display:block;letter-spacing:1px;}
+.form-textarea{width:100%;background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:14px;color:var(--white);font-family:'Rajdhani',sans-serif;font-size:14px;outline:none;resize:none;min-height:130px;line-height:1.7;transition:all .3s;}
+.form-textarea:focus{border-color:var(--pink);box-shadow:0 0 8px rgba(255,105,180,0.1);}
+.char-count{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text);text-align:right;margin-top:4px;}
+.btn-curhat{width:100%;background:linear-gradient(135deg,rgba(255,105,180,0.2),rgba(155,89,182,0.1));border:1px solid var(--pink);color:var(--pink);padding:13px;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:all .3s;margin-top:8px;}
+.btn-curhat:hover{background:rgba(255,105,180,0.25);}
+
+/* RESPONSE BOX */
+.response-box{background:linear-gradient(135deg,rgba(155,89,182,0.08),rgba(0,245,255,0.04));border:1px solid rgba(155,89,182,0.3);border-radius:12px;padding:18px;margin-top:14px;display:none;}
+.response-box.show{display:block;animation:fadeIn .5s ease;}
+.response-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.response-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.response-name{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--pink);}
+.response-role{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text);}
+.response-text{font-size:14px;color:var(--white);line-height:1.8;}
+.response-tips{margin-top:12px;display:grid;gap:8px;}
+.response-tip{background:var(--dark3);border-radius:8px;padding:10px;font-size:13px;color:var(--text);line-height:1.6;border-left:3px solid var(--pink);}
+
+/* TIPS CARDS */
+.tip-card{background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden;}
+.tip-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.tip-card.pink::before{background:var(--pink);}
+.tip-card.green::before{background:var(--green);}
+.tip-card.cyan::before{background:var(--cyan);}
+.tip-card.orange::before{background:var(--orange);}
+.tip-card.purple::before{background:var(--purple);}
+.tip-icon{font-size:28px;margin-bottom:8px;}
+.tip-cat{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;margin-bottom:6px;}
+.tip-card.pink .tip-cat{color:var(--pink);}
+.tip-card.green .tip-cat{color:var(--green);}
+.tip-card.cyan .tip-cat{color:var(--cyan);}
+.tip-card.orange .tip-cat{color:var(--orange);}
+.tip-card.purple .tip-cat{color:var(--purple);}
+.tip-title{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--white);margin-bottom:6px;}
+.tip-text{font-size:13px;color:var(--text);line-height:1.7;}
+
+/* AFFIRMATION */
+.affirmation-box{background:linear-gradient(135deg,rgba(255,105,180,0.08),rgba(155,89,182,0.06));border:1px solid rgba(255,105,180,0.25);border-radius:14px;padding:22px;margin-bottom:14px;text-align:center;}
+.affirmation-text{font-size:17px;color:var(--white);line-height:1.8;font-style:italic;margin-bottom:12px;}
+.affirmation-text::before,.affirmation-text::after{content:'"';color:var(--pink);font-size:24px;}
+.btn-refresh{background:var(--glass);border:1px solid var(--border);color:var(--pink);padding:10px 20px;border-radius:20px;font-family:'Orbitron',sans-serif;font-size:10px;cursor:pointer;letter-spacing:1px;}
+
+/* BREATHE */
+.breathe-circle{width:160px;height:160px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px solid rgba(0,255,136,0.3);background:rgba(0,255,136,0.04);cursor:pointer;transition:all 4s ease;}
+.breathe-circle.inhale{transform:scale(1.3);border-color:var(--cyan);background:rgba(0,245,255,0.08);box-shadow:0 0 30px rgba(0,245,255,0.2);}
+.breathe-circle.exhale{transform:scale(0.85);border-color:var(--green);background:rgba(0,255,136,0.04);}
+.breathe-text{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--white);letter-spacing:2px;}
+.breathe-count{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;color:var(--cyan);}
+.breathe-sub{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text);}
+.breathe-instruction{text-align:center;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text);margin-bottom:14px;line-height:1.8;}
+.btn-breathe{width:100%;background:linear-gradient(135deg,rgba(0,255,136,0.15),rgba(0,255,136,0.05));border:1px solid var(--green);color:var(--green);padding:12px;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:2px;}
+.breathe-progress{display:flex;gap:6px;justify-content:center;margin-top:12px;}
+.breathe-dot{width:10px;height:10px;border-radius:50%;background:var(--dark3);border:1px solid var(--border);transition:all .3s;}
+.breathe-dot.done{background:var(--green);box-shadow:0 0 6px var(--green);}
+
+/* JURNAL */
+.jurnal-list{margin-top:12px;}
+.jurnal-item{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px;}
+.jurnal-date{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text);margin-bottom:6px;}
+.jurnal-mood{font-size:18px;margin-bottom:4px;}
+.jurnal-text{font-size:13px;color:var(--white);line-height:1.6;}
+.btn-sm-delete{background:transparent;border:none;color:rgba(255,50,50,0.5);cursor:pointer;font-size:11px;float:right;}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--dark3);border:1px solid var(--pink);color:var(--pink);padding:8px 18px;border-radius:20px;font-family:'Share Tech Mono',monospace;font-size:11px;z-index:9998;opacity:0;transition:opacity .3s;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="stars" id="stars"></div>
+<div id="toast" class="toast"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-emoji">🌙</div>
+    <div class="logo">TEMPAT CURHAT <span>NC</span></div>
+    <div class="header-tagline">Kamu tidak sendiri. Kami ada untukmu. 💙</div>
+    <div class="header-sub">Ceritakan apa yang kamu rasakan.<br>Di sini aman. Di sini tidak ada penilaian.</div>
+  </div>
+
+  <!-- NUSACYBERA PEDULI -->
+  <div class="peduli-box">
+    <div class="peduli-title">💙 NUSACYBERA PEDULI DENGANMU</div>
+    <div class="peduli-text">
+      NUSACYBERA percaya bahwa <strong>setiap nyawa berharga</strong>. Kami hadir bukan hanya sebagai komunitas digital, tapi juga sebagai tempat yang peduli dengan kesehatan mental dan keselamatan setiap anggota kami.<br><br>
+      Jika kamu sedang dalam masa sulit, <strong>kamu tidak harus menanggungnya sendiri</strong>. Cerita kamu penting. Perasaan kamu valid. Dan hidupmu sangat berarti.
+    </div>
+    <div class="heart-row">💙 💜 💚 🧡 ❤️</div>
+  </div>
+
+  <!-- CRISIS / DARURAT -->
+  <div class="crisis-box">
+    <div class="crisis-title">🆘 BUTUH BANTUAN SEGERA?</div>
+    <div class="crisis-text">
+      Jika kamu atau orang yang kamu kenal sedang dalam <strong style="color:#ff6666;">bahaya atau memiliki pikiran untuk menyakiti diri sendiri</strong>, segera hubungi bantuan. <strong style="color:#ff6666;">Nyawamu terlalu berharga untuk dilepaskan.</strong><br><br>
+      Kamu layak untuk tetap hidup. Badai pasti berlalu. Minta bantuan adalah tanda keberanian, bukan kelemahan.
+    </div>
+    <a class="crisis-btn" href="tel:119">📞 HUBUNGI 119 (HOTLINE KESEHATAN JIWA)</a>
+    <a class="crisis-btn" href="tel:021-500-454">📞 HOTLINE INTO THE LIGHT — 021-500-454</a>
+    <a class="crisis-btn wa" href="https://wa.me/6285236936481?text=Halo%20IkyOwner%2C%20saya%20butuh%20bantuan%20dan%20seseorang%20untuk%20diajak%20bicara." target="_blank">💚 HUBUNGI OWNER NUSACYBERA VIA WA</a>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text);text-align:center;margin-top:8px;">// Kamu tidak merepotkan siapapun. Menghubungi bantuan adalah hal yang benar.</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-scroll">
+    <button class="tab-btn active" onclick="switchTab('curhat',this)">💬 CURHAT</button>
+    <button class="tab-btn" onclick="switchTab('nafas',this)">🌬️ LATIHAN NAFAS</button>
+    <button class="tab-btn" onclick="switchTab('tips',this)">💡 TIPS</button>
+    <button class="tab-btn" onclick="switchTab('afirmasi',this)">🌟 AFIRMASI</button>
+    <button class="tab-btn" onclick="switchTab('jurnal',this)">📔 JURNAL</button>
+  </div>
+
+  <!-- CURHAT -->
+  <div class="section active" id="sectionCurhat">
+    <div class="card pink">
+      <div class="card-title">💬 CERITAKAN PERASAANMU</div>
+      <div class="card-sub">// Tuliskan apa yang ada di pikiranmu. Tidak ada yang menghakimi di sini.</div>
+      <label class="form-label">BAGAIMANA PERASAANMU SEKARANG?</label>
+      <div class="mood-row">
+        <button class="mood-btn" onclick="selectMood(this,'😭','Sangat sedih')" title="Sangat sedih">😭</button>
+        <button class="mood-btn" onclick="selectMood(this,'😢','Sedih')" title="Sedih">😢</button>
+        <button class="mood-btn" onclick="selectMood(this,'😔','Murung')" title="Murung">😔</button>
+        <button class="mood-btn" onclick="selectMood(this,'😐','Biasa')" title="Biasa saja">😐</button>
+        <button class="mood-btn" onclick="selectMood(this,'🙂','Lumayan')" title="Lumayan">🙂</button>
+        <button class="mood-btn" onclick="selectMood(this,'😊','Baik')" title="Baik">😊</button>
+        <button class="mood-btn" onclick="selectMood(this,'😄','Senang')" title="Senang">😄</button>
+      </div>
+      <label class="form-label">CERITAKAN YANG KAMU RASAKAN</label>
+      <textarea class="form-textarea" id="curhatText" placeholder="Tulis di sini... Ceritakan apa saja yang membebanimu. Perasaanmu, pikiranmu, masalahmu. Ini tempat yang aman." oninput="updateChar()" maxlength="1000"></textarea>
+      <div class="char-count"><span id="charCount">0</span>/1000</div>
+      <button class="btn-curhat" onclick="kirimCurhat()">💙 KIRIM CURHATANKU</button>
+      <div class="response-box" id="responseBox">
+        <div class="response-header">
+          <div class="response-avatar">🤗</div>
+          <div>
+            <div class="response-name">NUSACYBERA SUPPORT</div>
+            <div class="response-role">// selalu ada untukmu</div>
+          </div>
+        </div>
+        <div class="response-text" id="responseText"></div>
+        <div class="response-tips" id="responseTips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LATIHAN NAFAS -->
+  <div class="section" id="sectionNafas">
+    <div class="card green">
+      <div class="card-title">🌬️ LATIHAN PERNAPASAN 4-7-8</div>
+      <div class="card-sub">// Teknik terbukti untuk menenangkan pikiran dan mengurangi kecemasan</div>
+      <div class="breathe-instruction">
+        Teknik ini membantu sistem saraf kamu rileks.<br>
+        Lakukan <strong style="color:var(--green);">4 siklus</strong> untuk hasil terbaik.<br>
+        <strong style="color:var(--cyan);">Hirup 4 detik → Tahan 7 detik → Hembuskan 8 detik</strong>
+      </div>
+      <div class="breathe-circle" id="breatheCircle">
+        <div class="breathe-text" id="breatheText">MULAI</div>
+        <div class="breathe-count" id="breatheCount">4</div>
+        <div class="breathe-sub" id="breatheSub">tap untuk mulai</div>
+      </div>
+      <div class="breathe-progress">
+        <div class="breathe-dot" id="bdot1"></div>
+        <div class="breathe-dot" id="bdot2"></div>
+        <div class="breathe-dot" id="bdot3"></div>
+        <div class="breathe-dot" id="bdot4"></div>
+      </div>
+      <button class="btn-breathe" onclick="startBreathe()" id="btnBreathe" style="margin-top:16px;">▶ MULAI LATIHAN</button>
+    </div>
+
+    <div class="card cyan">
+      <div class="card-title">🧘 TEKNIK GROUNDING 5-4-3-2-1</div>
+      <div class="card-sub">// Saat kamu merasa overwhelmed atau panik</div>
+      <div style="display:grid;gap:8px;">
+        <div style="background:var(--dark3);padding:12px;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;"><strong style="color:var(--cyan);">5 hal</strong> yang bisa kamu <strong>LIHAT</strong> sekarang</div>
+        <div style="background:var(--dark3);padding:12px;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;"><strong style="color:var(--cyan);">4 hal</strong> yang bisa kamu <strong>SENTUH</strong> sekarang</div>
+        <div style="background:var(--dark3);padding:12px;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;"><strong style="color:var(--cyan);">3 hal</strong> yang bisa kamu <strong>DENGAR</strong> sekarang</div>
+        <div style="background:var(--dark3);padding:12px;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;"><strong style="color:var(--cyan);">2 hal</strong> yang bisa kamu <strong>CIUM</strong> sekarang</div>
+        <div style="background:var(--dark3);padding:12px;border-radius:8px;border:1px solid var(--border);font-size:13px;line-height:1.6;"><strong style="color:var(--cyan);">1 hal</strong> yang bisa kamu <strong>RASAKAN</strong> sekarang</div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:rgba(0,245,255,0.05);border-radius:8px;font-size:12px;color:var(--text);line-height:1.6;">Teknik ini membantu kamu kembali ke momen sekarang dan keluar dari spiral pikiran negatif.</div>
+    </div>
+  </div>
+
+  <!-- TIPS KESEHATAN MENTAL -->
+  <div class="section" id="sectionTips">
+    <div class="tip-card pink">
+      <div class="tip-icon">💙</div>
+      <div class="tip-cat">KESEHATAN MENTAL</div>
+      <div class="tip-title">Perasaanmu Valid</div>
+      <div class="tip-text">Tidak ada perasaan yang salah. Sedih, marah, kecewa — semua perasaan itu nyata dan valid. Jangan pernah menghakimi dirimu sendiri karena merasakannya.</div>
+    </div>
+    <div class="tip-card green">
+      <div class="tip-icon">🌱</div>
+      <div class="tip-cat">PEMULIHAN</div>
+      <div class="tip-title">Satu Langkah Kecil</div>
+      <div class="tip-text">Kamu tidak harus menyelesaikan semuanya hari ini. Satu langkah kecil tetap adalah kemajuan. Bangun tidur hari ini sudah sebuah pencapaian yang luar biasa.</div>
+    </div>
+    <div class="tip-card cyan">
+      <div class="tip-icon">🗣️</div>
+      <div class="tip-cat">KOMUNIKASI</div>
+      <div class="tip-title">Bicarakan Perasaanmu</div>
+      <div class="tip-text">Memendam perasaan sendirian itu berat. Coba ceritakan kepada seseorang yang kamu percaya — teman, keluarga, atau konselor. Berbagi meringankan beban.</div>
+    </div>
+    <div class="tip-card orange">
+      <div class="tip-icon">😴</div>
+      <div class="tip-cat">ISTIRAHAT</div>
+      <div class="tip-title">Tidur Adalah Penyembuh</div>
+      <div class="tip-text">Kurang tidur memperburuk kecemasan dan depresi. Usahakan tidur 7-9 jam. Matikan layar 1 jam sebelum tidur dan ciptakan rutinitas malam yang menenangkan.</div>
+    </div>
+    <div class="tip-card purple">
+      <div class="tip-icon">🚶</div>
+      <div class="tip-cat">AKTIVITAS FISIK</div>
+      <div class="tip-title">Gerakkan Tubuhmu</div>
+      <div class="tip-text">Olahraga ringan 20-30 menit melepaskan endorfin yang secara alami meningkatkan suasana hati. Jalan kaki di luar ruangan sambil menghirup udara segar sangat membantu.</div>
+    </div>
+    <div class="tip-card pink">
+      <div class="tip-icon">📵</div>
+      <div class="tip-cat">DIGITAL DETOX</div>
+      <div class="tip-title">Istirahat dari Sosmed</div>
+      <div class="tip-text">Media sosial sering memicu perbandingan yang tidak sehat. Coba istirahat dari sosmed selama 1-2 hari dan fokus pada hal-hal nyata di sekitarmu.</div>
+    </div>
+    <div class="tip-card green">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-cat">FOKUS</div>
+      <div class="tip-title">Fokus Pada Hal yang Bisa Dikontrol</div>
+      <div class="tip-text">Banyak hal di luar kendali kita. Lepaskan kekhawatiran tentang hal yang tidak bisa kamu ubah, dan fokuskan energi pada hal-hal yang bisa kamu kendalikan.</div>
+    </div>
+    <div class="tip-card cyan">
+      <div class="tip-icon">🙏</div>
+      <div class="tip-cat">SYUKUR</div>
+      <div class="tip-title">Praktik Rasa Syukur</div>
+      <div class="tip-text">Setiap malam, tuliskan 3 hal kecil yang kamu syukuri hari ini. Ini melatih otak untuk melihat sisi positif dan terbukti meningkatkan kebahagiaan jangka panjang.</div>
+    </div>
+    <div class="tip-card orange">
+      <div class="tip-icon">🆘</div>
+      <div class="tip-cat">PENTING</div>
+      <div class="tip-title">Minta Bantuan Itu Berani</div>
+      <div class="tip-text">Meminta bantuan bukan tanda kelemahan — itu tanda keberanian dan kecerdasan. Jika kamu merasa tidak kuat lagi, hubungi hotline 119 atau orang yang kamu percaya sekarang.</div>
+    </div>
+  </div>
+
+  <!-- AFIRMASI -->
+  <div class="section" id="sectionAfirmasi">
+    <div class="affirmation-box">
+      <div class="affirmation-text" id="affirmText">Kamu lebih kuat dari yang kamu kira, lebih berharga dari yang kamu rasakan, dan lebih dicintai dari yang kamu bayangkan.</div>
+      <button class="btn-refresh" onclick="refreshAffirmation()">✨ AFIRMASI BARU</button>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title">💜 PENGINGAT UNTUKMU</div>
+      <div style="display:grid;gap:10px;margin-top:6px;">
+        <div style="padding:12px;background:var(--dark3);border-radius:10px;border-left:3px solid var(--pink);font-size:14px;line-height:1.7;">🌟 <strong>Hidupmu berharga.</strong> Ada orang-orang yang peduli padamu, meski kamu tidak selalu merasakannya.</div>
+        <div style="padding:12px;background:var(--dark3);border-radius:10px;border-left:3px solid var(--purple);font-size:14px;line-height:1.7;">🌊 <strong>Ini hanya sementara.</strong> Rasa sakit yang kamu rasakan sekarang tidak akan selamanya. Badai pasti berlalu.</div>
+        <div style="padding:12px;background:var(--dark3);border-radius:10px;border-left:3px solid var(--cyan);font-size:14px;line-height:1.7;">💪 <strong>Kamu sudah bertahan.</strong> Sampai di sini saja sudah luar biasa. Terus bertahan, satu hari satu langkah.</div>
+        <div style="padding:12px;background:var(--dark3);border-radius:10px;border-left:3px solid var(--green);font-size:14px;line-height:1.7;">🤝 <strong>Kamu tidak sendirian.</strong> NUSACYBERA dan jutaan orang lain di luar sana juga pernah berjuang. Kamu bisa melewati ini.</div>
+        <div style="padding:12px;background:var(--dark3);border-radius:10px;border-left:3px solid var(--orange);font-size:14px;line-height:1.7;">🌅 <strong>Masa depan masih ada.</strong> Jangan biarkan rasa sakit hari ini mencuri kebahagiaanmu di masa depan yang belum terjadi.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JURNAL HARIAN -->
+  <div class="section" id="sectionJurnal">
+    <div class="card pink">
+      <div class="card-title">📔 JURNAL HARIANKU</div>
+      <div class="card-sub">// Rekam perasaan harianmu (tersimpan di perangkat ini)</div>
+      <label class="form-label">MOOD HARI INI</label>
+      <div class="mood-row">
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😭')" title="Sangat sedih">😭</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😢')" title="Sedih">😢</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😔')" title="Murung">😔</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😐')" title="Biasa">😐</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'🙂')" title="Lumayan">🙂</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😊')" title="Baik">😊</button>
+        <button class="mood-btn" onclick="selectJurnalMood(this,'😄')" title="Senang">😄</button>
+      </div>
+      <label class="form-label">CATATAN HARI INI</label>
+      <textarea class="form-textarea" id="jurnalText" placeholder="Apa yang kamu rasakan hari ini? Apa yang terjadi? Apa yang kamu syukuri?"></textarea>
+      <button class="btn-curhat" onclick="simpanJurnal()">📝 SIMPAN CATATAN</button>
+    </div>
+    <div class="card cyan">
+      <div class="card-title">📅 RIWAYAT CATATAN</div>
+      <div id="jurnalList"><div style="text-align:center;padding:20px;color:var(--text);font-family:'Share Tech Mono',monospace;font-size:11px;">// belum ada catatan</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<60;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDuration=(2+Math.random()*4)+'s';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity='0';starsEl.appendChild(s);}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function switchTab(name,el){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('section'+name.charAt(0).toUpperCase()+name.slice(1)).classList.add('active');}
+
+// MOOD
+let selectedMood='',selectedMoodLabel='';
+function selectMood(el,emoji,label){document.querySelectorAll('#sectionCurhat .mood-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');selectedMood=emoji;selectedMoodLabel=label;}
+let selectedJurnalMood='';
+function selectJurnalMood(el,emoji){document.querySelectorAll('#sectionJurnal .mood-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');selectedJurnalMood=emoji;}
+
+function updateChar(){const t=document.getElementById('curhatText');document.getElementById('charCount').textContent=t.value.length;}
+
+// CURHAT RESPONSES
+const responses={
+  '😭':{text:'Hei... Aku bisa merasakan betapa beratnya yang kamu tanggung saat ini. Menangis itu bukan tanda kelemahan — itu cara tubuhmu melepaskan rasa sakit. Kamu sudah sangat berani dengan mau menceritakannya.',tips:['Coba tarik napas dalam-dalam. Kamu aman sekarang.','Minum air putih dan istirahatlah sejenak.','Ingat: perasaan ini nyata, tapi tidak permanen. Ini akan berlalu.','Jika kamu punya pikiran untuk menyakiti diri sendiri, hubungi 119 sekarang.']},
+  '😢':{text:'Aku dengarmu. Kesedihan itu nyata dan valid. Tidak apa-apa untuk sedih. Kamu tidak harus kuat setiap saat. Beri dirimu izin untuk merasakan dan menyembuhkan.',tips:['Ceritakan kepada seseorang yang kamu percaya.','Hindari menyendiri terlalu lama — hubungi teman atau keluarga.','Lakukan satu hal kecil yang membuatmu merasa lebih baik.']},
+  '😔':{text:'Kadang kita merasa berat tanpa tahu alasannya, dan itu tidak apa-apa. Kamu tidak harus selalu baik-baik saja. Terima kasih sudah mau berbagi di sini.',tips:['Coba keluar sebentar dan hirup udara segar.','Dengarkan lagu favorit kamu.','Fokus pada satu hal kecil yang bisa kamu syukuri hari ini.']},
+  '😐':{text:'Perasaan "biasa saja" pun perlu diperhatikan. Terkadang mati rasa adalah cara otak melindungi diri dari terlalu banyak beban. Apa yang sedang kamu pikirkan?',tips:['Coba lakukan sesuatu yang dulu menyenangkan bagimu.','Hubungi teman lama — koneksi sosial sangat penting.','Jaga pola tidur dan makan yang teratur.']},
+  '🙂':{text:'Senang mendengar kamu lumayan baik hari ini! Ceritakan apa yang ada di pikiranmu — berbagi selalu lebih baik daripada menyimpan sendiri.',tips:['Pertahankan hal-hal positif yang sudah kamu lakukan.','Bantu orang lain — memberi kebahagiaan juga membuatmu bahagia.']},
+  '😊':{text:'Wah, itu bagus sekali! Kamu terlihat baik hari ini. Terus jaga energi positif itu ya! Dan tetap ingat untuk menjaga kesehatan mentalmu.',tips:['Bagikan kebaikanmu dengan orang sekitar.','Catat hal-hal yang membuat kamu bahagia hari ini di jurnal.']},
+  '😄':{text:'Luar biasa! Senang sekali melihat kamu dalam kondisi baik. Semoga kebahagiaan ini terus menular ke orang-orang di sekitarmu!',tips:['Jadilah semangat untuk teman-temanmu yang mungkin sedang tidak baik-baik saja.','Simpan momen bahagia ini — ingat saat kamu memerlukannya nanti.']}
+};
+
+function kirimCurhat(){
+  const text=document.getElementById('curhatText').value.trim();
+  if(!text)return toast('⚠️ Tulis dulu perasaanmu ya');
+  const mood=selectedMood||'😐';
+  const resp=responses[mood]||responses['😐'];
+
+  // Cek kata kunci berbahaya
+  const dangerous=['bunuh diri','mati','mengakhiri hidup','tidak mau hidup','ingin mati','nyawa'];
+  const isDangerous=dangerous.some(k=>text.toLowerCase().includes(k));
+
+  const box=document.getElementById('responseBox');
+  const textEl=document.getElementById('responseText');
+  const tipsEl=document.getElementById('responseTips');
+
+  let responseText=resp.text;
+  let tips=[...resp.tips];
+
+  if(isDangerous){
+    responseText=`Aku sangat peduli dengan keselamatanmu. Dari apa yang kamu tulis, sepertinya kamu sedang dalam masa yang sangat berat. Tolong dengarkan aku — hidupmu sangat berharga. NUSACYBERA peduli denganmu. Kamu tidak sendirian dalam ini.\n\nTolong hubungi bantuan profesional sekarang. Mereka ada untuk membantumu.`;
+    tips=['📞 Hubungi 119 (Hotline Kesehatan Jiwa) — GRATIS 24 jam','📞 Into The Light Indonesia: 021-500-454','💚 Hubungi Owner NUSACYBERA via WA untuk berbicara','🙏 Ceritakan kepada seseorang yang kamu percaya SEKARANG','❤️ Ingat: ini hanya sementara. Besok bisa berbeda.'];
+  }
+
+  textEl.textContent=responseText;
+  tipsEl.innerHTML=tips.map(t=>`<div class="response-tip">${t}</div>`).join('');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  // Simpan ke jurnal otomatis
+  if(selectedMood){
+    saveToJurnal(selectedMood,`[Curhat] ${text.slice(0,100)}${text.length>100?'...':''}`);
+  }
+  toast('💙 Curhatanmu diterima');
+}
+
+// BREATHE
+let breatheRunning=false,breatheInterval=null,breatheCycle=0;
+function startBreathe(){
+  if(breatheRunning){clearInterval(breatheInterval);breatheRunning=false;document.getElementById('btnBreathe').textContent='▶ MULAI LATIHAN';document.getElementById('breatheText').textContent='MULAI';document.getElementById('breatheCount').textContent='4';document.getElementById('breatheSub').textContent='tap untuk mulai';document.getElementById('breatheCircle').className='breathe-circle';return;}
+  breatheRunning=true;breatheCycle=0;
+  document.getElementById('btnBreathe').textContent='⏹ BERHENTI';
+  for(let i=1;i<=4;i++)document.getElementById(`bdot${i}`).classList.remove('done');
+  runBreathePhase('inhale',4);
+}
+
+function runBreathePhase(phase,duration){
+  if(!breatheRunning)return;
+  const circle=document.getElementById('breatheCircle');
+  const textEl=document.getElementById('breatheText');
+  const countEl=document.getElementById('breatheCount');
+  const subEl=document.getElementById('breatheSub');
+  let count=duration;
+  if(phase==='inhale'){circle.className='breathe-circle inhale';textEl.textContent='HIRUP';subEl.textContent='tarik napas perlahan';}
+  else if(phase==='hold'){circle.className='breathe-circle';textEl.textContent='TAHAN';subEl.textContent='tahan napas';}
+  else{circle.className='breathe-circle exhale';textEl.textContent='HEMBUSKAN';subEl.textContent='hembuskan perlahan';}
+  countEl.textContent=count;
+  breatheInterval=setInterval(()=>{
+    count--;countEl.textContent=count;
+    if(count<=0){
+      clearInterval(breatheInterval);
+      if(!breatheRunning)return;
+      if(phase==='inhale')runBreathePhase('hold',7);
+      else if(phase==='hold')runBreathePhase('exhale',8);
+      else{
+        breatheCycle++;
+        if(breatheCycle<=4)document.getElementById(`bdot${breatheCycle}`).classList.add('done');
+        if(breatheCycle>=4){breatheRunning=false;circle.className='breathe-circle';textEl.textContent='SELESAI';countEl.textContent='✓';subEl.textContent='latihan selesai!';document.getElementById('btnBreathe').textContent='▶ MULAI LAGI';toast('✅ Latihan napas selesai! Kamu hebat!');}
+        else runBreathePhase('inhale',4);
+      }
+    }
+  },1000);
+}
+
+// AFIRMASI
+const affirmations=[
+  'Kamu lebih kuat dari yang kamu kira, lebih berharga dari yang kamu rasakan, dan lebih dicintai dari yang kamu bayangkan.',
+  'Setiap hari yang kamu lewati adalah bukti bahwa kamu mampu bertahan. Itu luar biasa.',
+  'Kamu tidak harus sempurna untuk layak dicintai dan dihargai.',
+  'Hidupmu punya makna yang tidak tergantikan. Dunia lebih baik dengan kehadiranmu.',
+  'Perasaan buruk ini hanya sementara. Kamu telah melewati badai sebelumnya, dan kamu akan melewati ini juga.',
+  'Kamu boleh istirahat. Kamu boleh berhenti sejenak. Kamu tidak harus selalu berlari.',
+  'Setiap langkah kecil yang kamu ambil adalah keberanian yang nyata.',
+  'Kamu berhak mendapatkan kebahagiaan, ketenangan, dan cinta. Percayalah.',
+  'Badai tidak berlangsung selamanya. Begitu juga dengan rasa sakitmu saat ini.',
+  'Kamu sudah sangat jauh. Jangan berhenti sekarang.',
+  'Ada orang-orang yang bersyukur kamu ada di dunia ini, bahkan saat kamu tidak menyadarinya.',
+  'Masa depanmu masih penuh dengan kemungkinan indah yang belum terjadi.',
+  'Kamu cukup. Kamu sudah cukup apa adanya kamu.',
+  'Meminta bantuan adalah tanda kecerdasan dan keberanian, bukan kelemahan.',
+  'Hari ini mungkin berat, tapi kamu tidak sendirian. Kami ada bersamamu.',
+];
+let affirmIdx=0;
+function refreshAffirmation(){affirmIdx=Math.floor(Math.random()*affirmations.length);document.getElementById('affirmText').textContent=affirmations[affirmIdx];}
+
+// JURNAL
+function simpanJurnal(){
+  const text=document.getElementById('jurnalText').value.trim();
+  const mood=selectedJurnalMood||'😐';
+  if(!text)return toast('⚠️ Tulis dulu catatanmu');
+  saveToJurnal(mood,text);
+  document.getElementById('jurnalText').value='';
+  selectedJurnalMood='';
+  document.querySelectorAll('#sectionJurnal .mood-btn').forEach(b=>b.classList.remove('active'));
+  toast('📝 Catatan tersimpan!');
+  loadJurnal();
+}
+
+function saveToJurnal(mood,text){
+  const entries=JSON.parse(localStorage.getItem('nc-jurnal')||'[]');
+  entries.unshift({id:Date.now(),mood,text,date:new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+  if(entries.length>30)entries.pop();
+  localStorage.setItem('nc-jurnal',JSON.stringify(entries));
+}
+
+function loadJurnal(){
+  const entries=JSON.parse(localStorage.getItem('nc-jurnal')||'[]');
+  const el=document.getElementById('jurnalList');
+  if(!entries.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text);font-family:\'Share Tech Mono\',monospace;font-size:11px;">// belum ada catatan</div>';return;}
+  el.innerHTML=entries.map(e=>`<div class="jurnal-item"><button class="btn-sm-delete" onclick="deleteJurnal(${e.id})">✕</button><div class="jurnal-date">${e.date}</div><div class="jurnal-mood">${e.mood}</div><div class="jurnal-text">${esc(e.text)}</div></div>`).join('');
+}
+
+function deleteJurnal(id){
+  let entries=JSON.parse(localStorage.getItem('nc-jurnal')||'[]');
+  entries=entries.filter(e=>e.id!==id);
+  localStorage.setItem('nc-jurnal',JSON.stringify(entries));
+  loadJurnal();toast('Catatan dihapus');
+}
+
+function esc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+loadJurnal();
+</script>
+</body>
+</html>
